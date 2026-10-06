@@ -16,6 +16,7 @@
 		<lombok.version>1.18.42</lombok.version>
 		<primefaces.version>15.0.2</primefaces.version>
 		<font.awesome.version>7.1.0</font.awesome.version>
+		<log4j.version>2.26.1</log4j.version>
 	</properties>
 	<dependencyManagement>
 		<dependencies>
@@ -127,7 +128,21 @@
 			<groupId>jakarta.inject</groupId>
 			<artifactId>jakarta.inject-api</artifactId>
 		</dependency>
-	</dependencies>
+        <dependency>
+            <groupId>cz.vsb.fei</groupId>
+            <artifactId>kelvin-java-unittest-support</artifactId>
+            <version>[0.1.4,)</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- log4j-api must match log4j-core (pulled in by kelvin-java-unittest-support),
+             otherwise a older api version is picked up transitively and LoggerContext fails -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>${log4j.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 
 	<build>
 		<plugins>
@@ -182,5 +197,15 @@
 
 		</plugins>
 	</build>
+    <repositories>
+        <repository>
+            <id>vsb-education-release</id>
+            <url>https://artifactory.cs.vsb.cz/repository/education-releases/</url>
+        </repository>
+        <repository>
+            <id>vsb-education-snapshot</id>
+            <url>https://artifactory.cs.vsb.cz/repository/education-snapshot/</url>
+        </repository>
+    </repositories>
 
 </project>
