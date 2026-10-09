@@ -32,7 +32,7 @@ public class TricycleController implements Serializable {
             tricycleRepository.save(new Tricycle(null,
                     colors[RANDOM.nextInt(colors.length)],
                     RANDOM.nextBoolean(),
-                    RANDOM.nextDouble(10, 50)));
+                    RANDOM.nextDouble(10, 50), null));
         }
     }
 

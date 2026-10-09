@@ -2,12 +2,12 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>cz.vsb.fei.jat</groupId>
-	<artifactId>jat-lab03</artifactId>
+	<artifactId>jat-lab04</artifactId>
 	<version>1.0-SNAPSHOT</version>
 
 	<packaging>war</packaging>
 
-	<name>jat-lab03</name>
+	<name>jat-lab04</name>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -30,7 +30,7 @@
 			<dependency>
 				<groupId>org.wildfly.bom</groupId>
 				<artifactId>wildfly-ee</artifactId>
-				<version>38.0.1.Final</version>
+				<version>41.0.1.Final</version>
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
@@ -160,6 +160,7 @@
 						<path>
 							<groupId>org.hibernate.orm</groupId>
 							<artifactId>hibernate-jpamodelgen</artifactId>
+                            <version>7.4.12.Final</version>
 						</path>
 					</annotationProcessorPaths>
 				</configuration>

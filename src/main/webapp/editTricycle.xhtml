@@ -34,6 +34,17 @@
                 <h:selectBooleanCheckbox id="bell" styleClass="form-check-input" pt:aria-label="Bell installed" pt:aria-describedby="bell-desc"
                 value="#{tricycleController.editedTriciycle.bell}"/>
             </div>
+            <div class="input-group mb-3">
+                <span class="input-group-text" id="owner-desc">Owner <i class="fas fa-baby"></i></span>
+                <h:selectOneMenu id="owner" value="#{tricycleController.editedTriciycle.owner}"
+                             styleClass="form-control" pt:aria-label="Owner"
+                             pt:aria-describedby="owner-desc">
+                    <f:selectItem itemValue="#{null}" itemLabel="No owner"/>
+                    <f:selectItems value="#{childController.all}"
+                    var="c"
+                    itemLabel="#{c.name}" itemValue="#{c}"/>
+                </h:selectOneMenu>
+            </div>
             <h:commandButton value="Save"
                              action="#{tricycleController.save()}"
                              styleClass="btn btn-primary"/>

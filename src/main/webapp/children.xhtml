@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+<f:view>
+    <h:head>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+              integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+              crossorigin="anonymous"/>
+        <script src="https://kit.fontawesome.com/8c1b7edae9.js" crossorigin="anonymous"/>
+    </h:head>
+    <h:body>
+        <header class="d-flex justify-content-center py-3">
+            <ul class="nav nav-pills">
+                <li class="nav-item"><h:link styleClass="nav-link" outcome="index">Home</h:link></li>
+                <li class="nav-item"><h:link styleClass="nav-link" outcome="tricycle">Tricycle table</h:link></li>
+                <li class="nav-item"><h:link styleClass="nav-link active" outcome="children">Children table</h:link></li>
+                <li class="nav-item"><h:link styleClass="nav-link" outcome="persons">Person table</h:link></li>
+            </ul>
+        </header>
+        <h:dataTable value="#{childController.all}" var="c"
+                     styleClass="table table-bordered">
+            <h:column>
+                <f:facet name="header">ID</f:facet>
+                #{c.id}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Name</f:facet>
+                #{c.name}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Day of Birth</f:facet>
+                <h:outputText value="#{c.birthDate}">
+                    <f:convertDateTime type="localDate" pattern="dd. MM. YYYY"></f:convertDateTime>
+                </h:outputText>
+            </h:column>
+            <h:column>
+                <f:facet name="header">Tricyclers</f:facet>
+                <ul>
+                    <ui:repeat value="#{c.tricycles}" var="t">
+                        <li>#{t}</li>
+                    </ui:repeat>
+                </ul>
+            </h:column>
+            <h:column>
+                <h:form>
+                    <h:commandButton action="#{childController.edit(c)}"
+                                     value="Edit"
+                                     styleClass="btn btn-primary"/>
+                    <h:commandButton action="#{childController.delete(c)}"
+                                     value="Delete"
+                                     styleClass="btn btn-danger"/>
+                </h:form>
+            </h:column>
+        </h:dataTable>
+
+        <h:form>
+            <h:commandButton value="New"
+                             styleClass="btn btn-primary"
+                             action="#{childController.newChild()}">
+            </h:commandButton>
+        </h:form>
+    </h:body>
+</f:view>
+</html>

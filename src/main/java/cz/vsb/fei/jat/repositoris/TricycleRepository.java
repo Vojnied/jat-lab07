@@ -9,6 +9,7 @@ import jakarta.transaction.Transactional;
 import java.io.Serializable;
 import java.util.List;
 
+//@ApplicationScoped
 @Repository
 public class TricycleRepository implements Serializable {
 
