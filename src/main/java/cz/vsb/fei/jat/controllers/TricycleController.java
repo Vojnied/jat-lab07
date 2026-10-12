@@ -2,6 +2,8 @@ package cz.vsb.fei.jat.controllers;
 
 import cz.vsb.fei.jat.entities.Tricycle;
 import cz.vsb.fei.jat.repositoris.TricycleRepository;
+import cz.vsb.fei.jat.security.Roles;
+import cz.vsb.fei.jat.security.Secure;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -36,6 +38,8 @@ public class TricycleController implements Serializable {
         }
     }
 
+    @Roles({"student", "teacher"})
+    @Secure
     public List<Tricycle> getAll(){
         return tricycleRepository.findAll();
     }
