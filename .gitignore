@@ -1,9 +1,6 @@
-/logs/
-*.mv.db
-*.trace.db
 HELP.md
 target/
-!.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
