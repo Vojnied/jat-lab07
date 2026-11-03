@@ -18,6 +18,7 @@
             <td th:text="${person.lastName}"></td>
             <td th:text="${person.dateOfBirth}"></td>
             <td><a th:href="@{/delete/{id}(id=${person.id})}">Delete</a></td>
+            <td><a th:href="@{/edit/{id}(id=${person.id})}">Edit</a></td>
         </tr>
     </table>
 </body>

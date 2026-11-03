@@ -3,12 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <style>
+        .error {
+            color: red;
+        }
+    </style>
 </head>
 <body>
 <form action="#" th:action="@{/save}" th:object="${person}" method="post">
     <input type="hidden" th:field="*{id}"/>
-    <input type="text" th:field="*{name}"/>
-    <input type="text" th:field="*{lastName}"/>
+    Name: <input type="text" th:field="*{name}"/>
+    <ul>
+        <li th:each="err : ${#fields.errors('name')}" class="error" th:text="${err}" />
+    </ul>
+    <br/>
+    Last name: <input type="text" th:field="*{lastName}"/>
+    <p th:if="${#fields.hasErrors('lastName')}" th:errorclass="error" th:errors="*{lastName}" />
+    <br/>
+    Day of birth: <input type="text" th:field="*{dateOfBirth}"/>
+    <p th:if="${#fields.hasErrors('dateOfBirth')}" th:errorclass="error" th:errors="*{dateOfBirth}" />
+    <br/>
     <input type="submit" value="Save" >
 </form>
 </body>
